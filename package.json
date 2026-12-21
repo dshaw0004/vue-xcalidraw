@@ -14,6 +14,8 @@
     "build:app": "bun --cwd app run build",
     "build": "bun run build:package && bun run build:app",
     "preview": "bun --cwd app run preview",
-    "typecheck": "bun --cwd package run typecheck && bun --cwd app run typecheck"
+    "typecheck": "bun --cwd package run typecheck && bun --cwd app run typecheck",
+    "publish:package:dry": "bun run build:package && bun publish --cwd package --dry-run",
+    "publish:package": "bun run build:package && bun publish --cwd package --access public"
   }
 }

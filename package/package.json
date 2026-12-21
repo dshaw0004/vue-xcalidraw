@@ -1,6 +1,6 @@
 {
   "name": "vue-xcalidraw",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A hand-drawn Excalidraw-style diagram editor library for Vue 3 and Nuxt.",
   "type": "module",
   "main": "./dist/vue-xcalidraw.umd.cjs",
