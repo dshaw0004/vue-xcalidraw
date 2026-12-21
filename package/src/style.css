@@ -1,0 +1,159 @@
+.vx-root {
+  --color-primary: #6965db;
+  --color-primary-hover: #5b57d1;
+  --color-primary-soft: #e0dfff;
+  --color-primary-soft-text: #3d39a8;
+  --color-danger: #e03131;
+  --color-danger-soft: #ffe3e3;
+
+  --surface-bg: rgba(255, 255, 255, 0.94);
+  --surface-border: rgba(0, 0, 0, 0.08);
+  --surface-hover: #f1f0ff;
+  --surface-active: #e0dfff;
+  --surface-subtle: #f5f5f7;
+  --text-primary: #1b1b1f;
+  --text-secondary: #62646c;
+  --text-muted: #989aa2;
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --backdrop-bg: rgba(20, 20, 28, 0.42);
+
+  position: relative;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-primary);
+  background: var(--surface-bg);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.vx-root[data-theme='dark'] {
+  --color-primary: #8c89ff;
+  --color-primary-hover: #9f9cff;
+  --color-primary-soft: #3a3768;
+  --color-primary-soft-text: #e0dfff;
+  --color-danger: #ff6b6b;
+  --color-danger-soft: rgba(255, 107, 107, 0.18);
+
+  --surface-bg: rgba(35, 35, 41, 0.94);
+  --surface-border: rgba(255, 255, 255, 0.09);
+  --surface-hover: #313042;
+  --surface-active: #403e70;
+  --surface-subtle: #2c2c34;
+  --text-primary: #f1f3f5;
+  --text-secondary: #a6a9b4;
+  --text-muted: #6f727e;
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --shadow-lg: 0 16px 44px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --backdrop-bg: rgba(0, 0, 0, 0.6);
+}
+
+.vx-root *,
+.vx-root *::before,
+.vx-root *::after {
+  box-sizing: border-box;
+}
+
+.vx-root button,
+.vx-root input,
+.vx-root select,
+.vx-root textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.vx-root button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.vx-root button:focus-visible,
+.vx-root input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.vx-root .island {
+  background: var(--surface-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+}
+
+.vx-root .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
+}
+
+.vx-root .icon-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.vx-root .icon-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.vx-root .icon-btn.active {
+  background: var(--surface-active);
+  color: var(--color-primary-soft-text);
+}
+
+.vx-root .icon-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.vx-root .divider-v {
+  width: 1px;
+  height: 22px;
+  background: var(--surface-border);
+  margin: 0 3px;
+}
+
+.vx-root .divider-h {
+  height: 1px;
+  background: var(--surface-border);
+  margin: 8px 0;
+}
+
+.vx-root .kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+  border: 1px solid var(--surface-border);
+  border-radius: 5px;
+}
+
+.vx-root ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.vx-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.vx-root ::-webkit-scrollbar-thumb {
+  background: rgba(134, 142, 150, 0.35);
+  border-radius: 999px;
+}
+.vx-root ::-webkit-scrollbar-thumb:hover {
+  background: rgba(134, 142, 150, 0.55);
+}

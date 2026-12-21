@@ -1,0 +1,19 @@
+{
+  "name": "vue-xcalidraw-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "package",
+    "app"
+  ],
+  "scripts": {
+    "dev": "bun run build:package && bun --cwd app run dev",
+    "dev:app": "bun --cwd app run dev",
+    "build:package": "bun --cwd package run build",
+    "build:app": "bun --cwd app run build",
+    "build": "bun run build:package && bun run build:app",
+    "preview": "bun --cwd app run preview",
+    "typecheck": "bun --cwd package run typecheck && bun --cwd app run typecheck"
+  }
+}

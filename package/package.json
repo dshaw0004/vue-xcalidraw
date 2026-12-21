@@ -1,0 +1,54 @@
+{
+  "name": "vue-xcalidraw",
+  "version": "1.0.0",
+  "description": "A hand-drawn Excalidraw-style diagram editor library for Vue 3 and Nuxt.",
+  "type": "module",
+  "main": "./dist/vue-xcalidraw.umd.cjs",
+  "module": "./dist/vue-xcalidraw.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/vue-xcalidraw.js",
+      "require": "./dist/vue-xcalidraw.umd.cjs"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json",
+    "build:watch": "vite build --watch",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0 || ^3.4.0 || ^3.5.0"
+  },
+  "dependencies": {
+    "lucide-vue-next": "^0.468.0",
+    "perfect-freehand": "^1.2.2",
+    "roughjs": "^4.6.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.2.0"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "nuxt",
+    "excalidraw",
+    "whiteboard",
+    "diagram",
+    "canvas",
+    "roughjs"
+  ],
+  "license": "MIT"
+}
