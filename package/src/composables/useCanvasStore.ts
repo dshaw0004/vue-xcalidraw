@@ -42,7 +42,7 @@ let saveTimer: ReturnType<typeof setTimeout> | null = null
 let initialized = false
 let toolBeforePresentation: ToolType = 'selection'
 let currentStorageKey: string | null = 'vue_xcalidraw_scene_v1'
-let storageLoaded = false
+let loadedStorageKey: string | null = null
 let viewportWidth = 0
 let viewportHeight = 0
 
@@ -73,10 +73,24 @@ function scheduleSave() {
   }, 300)
 }
 
+function saveLocally() {
+  if (saveTimer) {
+    clearTimeout(saveTimer)
+    saveTimer = null
+  }
+  const result = saveSceneToStorage(elements.value, appState, currentStorageKey)
+  if (result.ok) {
+    showToast('Diagram saved locally', 'success', 2000)
+  } else {
+    showToast(result.error || 'Could not save diagram locally', 'error', 4500)
+  }
+  return result
+}
+
 function configureStorage(storageKey: string | null) {
   currentStorageKey = storageKey
-  if (!storageKey || typeof window === 'undefined' || storageLoaded) return
-  storageLoaded = true
+  if (!storageKey || typeof window === 'undefined' || loadedStorageKey === storageKey) return
+  loadedStorageKey = storageKey
   const saved = loadSceneFromStorage(storageKey)
   if (saved) {
     elements.value = saved.elements.map((el) => ({ ...el, version: el.version || 1 }))
@@ -86,6 +100,7 @@ function configureStorage(storageKey: string | null) {
       if (typeof saved.appState.showGrid === 'boolean') appState.showGrid = saved.appState.showGrid
       if (typeof saved.appState.gridSize === 'number') appState.gridSize = saved.appState.gridSize
     }
+    clearRendererCache()
     bumpRender()
   }
 }
@@ -102,10 +117,6 @@ function showToast(message: string, kind: ToastItem['kind'] = 'info', duration =
 function initStore() {
   if (initialized) return
   initialized = true
-
-  if (typeof window !== 'undefined' && currentStorageKey) {
-    configureStorage(currentStorageKey)
-  }
 
   watch(
     () => [
@@ -757,6 +768,7 @@ export function useCanvasStore() {
     replaceScene,
     insertImageFile,
     scheduleSave,
+    saveLocally,
     configureStorage,
     setViewportSize,
   }

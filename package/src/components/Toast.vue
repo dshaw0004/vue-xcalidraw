@@ -12,6 +12,7 @@ const store = useCanvasStore()
         :key="t.id"
         class="toast-item island"
         :class="t.kind || 'info'"
+        :role="t.kind === 'error' ? 'alert' : 'status'"
       >
         {{ t.message }}
       </div>
@@ -51,6 +52,8 @@ const store = useCanvasStore()
 
 .toast-item.error {
   color: var(--color-danger);
+  background: var(--color-danger-soft);
+  border: 1px solid rgba(224, 49, 49, 0.28);
 }
 
 .toast-enter-active,

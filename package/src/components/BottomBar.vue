@@ -116,7 +116,7 @@ const zoomPercent = computed(() => `${Math.round(appState.zoom * 100)}%`)
   transform: scale(0.97);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1024px) {
   .present-cta span,
   .export-cta span {
     display: none;

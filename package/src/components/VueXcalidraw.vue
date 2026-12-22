@@ -436,6 +436,7 @@ defineExpose({
   loadScene: (nextElements: CanvasElement[], nextState?: Partial<AppState>) =>
     store.replaceScene(nextElements, nextState),
   clearCanvas: () => store.clearCanvas(),
+  saveLocally: () => store.saveLocally(),
   zoomToFit: () => store.zoomToFit(),
   resetZoom: () => store.resetZoom(),
   enterPresentationMode: () => store.enterPresentationMode(),

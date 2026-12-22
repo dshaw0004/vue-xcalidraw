@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import {
+  Database,
   Download,
   FolderOpen,
   Grid3x3,
@@ -53,6 +54,11 @@ function handleSave() {
   close()
 }
 
+function handleSaveLocally() {
+  store.saveLocally()
+  close()
+}
+
 function handleClear() {
   if (store.activeElements.value.length === 0) {
     close()
@@ -90,6 +96,11 @@ onBeforeUnmount(() => {
           <FolderOpen :size="15" />
           <span class="menu-text">Open</span>
           <span class="menu-shortcut">Ctrl+O</span>
+        </button>
+
+        <button class="menu-item" role="menuitem" @click="handleSaveLocally">
+          <Database :size="15" />
+          <span class="menu-text">Save locally</span>
         </button>
 
         <button class="menu-item" role="menuitem" @click="handleSave">

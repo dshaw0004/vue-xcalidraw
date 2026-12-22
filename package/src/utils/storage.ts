@@ -10,12 +10,22 @@ export interface SavedSceneFile {
   elements: CanvasElement[]
 }
 
+export interface StorageSaveResult {
+  ok: boolean
+  error?: string
+}
+
 export function saveSceneToStorage(
   elements: CanvasElement[],
   appState: AppState,
   storageKey: string | null = DEFAULT_STORAGE_KEY
-) {
-  if (!storageKey || typeof window === 'undefined' || !window.localStorage) return
+): StorageSaveResult {
+  if (!storageKey) {
+    return { ok: false, error: 'Local storage is disabled for this editor.' }
+  }
+  if (typeof window === 'undefined' || !window.localStorage) {
+    return { ok: false, error: 'Local storage is not available in this browser.' }
+  }
   try {
     const payload: SavedSceneFile = {
       type: 'vue-xcalidraw',
@@ -29,8 +39,20 @@ export function saveSceneToStorage(
       elements: elements.filter((e) => !e.isDeleted),
     }
     window.localStorage.setItem(storageKey, JSON.stringify(payload))
+    return { ok: true }
   } catch (err) {
+    const isQuotaError =
+      err instanceof DOMException &&
+      (err.name === 'QuotaExceededError' ||
+        err.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+        err.code === 22)
+    const message = isQuotaError
+      ? 'Could not save locally: browser storage quota exceeded. Try removing large images or exporting as JSON.'
+      : err instanceof Error
+        ? `Could not save locally: ${err.message}`
+        : 'Could not save diagram to local storage.'
     console.warn('Could not persist scene to localStorage:', err)
+    return { ok: false, error: message }
   }
 }
 
