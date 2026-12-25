@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="vue-bg" x1="20" y1="20" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#42d392" />
+      <stop offset="100%" stop-color="#33a06f" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square badge -->
+  <rect x="12" y="12" width="216" height="216" rx="48" fill="url(#vue-bg)" />
+  <rect x="12" y="12" width="216" height="216" rx="48" stroke="#35495e" stroke-opacity="0.14" stroke-width="4" />
+
+  <!-- Subtle Vue slate depth shadow -->
+  <path
+    d="M62 158 L100 84 L132 138 L174 86"
+    stroke="#35495e"
+    stroke-opacity="0.26"
+    stroke-width="20"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    transform="translate(0, 6)"
+  />
+
+  <!-- Hand-drawn sketch mark (scaled from app favicon) -->
+  <path
+    d="M62 158 L100 84 L132 138 L174 86"
+    stroke="#ffffff"
+    stroke-width="18"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Slate pen-tip accent -->
+  <circle cx="174" cy="86" r="11" fill="#35495e" stroke="#ffffff" stroke-width="5" />
+</svg>
